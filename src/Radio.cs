@@ -53,6 +53,21 @@ public sealed record Layout(string Title, string TitleColor, string KeyColor, st
     }
 }
 
+// Display only. The player chooses which, if any, lines to paste into the CS2 console.
+public static class KeyHelp
+{
+    public const string Open = "bind \"F6\" \"css_mzmenu\"";
+    public static readonly string Numbers = NumberLine(true);
+    public static readonly string Defaults = NumberLine(false);
+
+    private static string NumberLine(bool menu) => string.Join("; ", Enumerable.Range(1, 10).Select(slot =>
+    {
+        int key = slot % 10;
+        string prefix = menu ? $"css_{key}; " : "";
+        return $"bind \"{key}\" \"{prefix}slot{slot}\"";
+    }));
+}
+
 public enum Result { Ignore, Refresh, Close, Dispatch }
 
 public sealed class Radio(Layout layout, double opened)
@@ -94,6 +109,7 @@ public sealed class Radio(Layout layout, double opened)
             output.Append($"<font color='{layout.TextColor}'>{Esc(label)}</font>");
         }
         output.Append($"<br><font class='fontSize-s' color='{layout.FooterColor}'>");
+        output.Append("Chat !1–!7  •  ");
         if (group >= 0 || offset > 0) output.Append($"8 {Esc(layout.Back)}  •  ");
         if (offset + Size < Count) output.Append($"9 {Esc(layout.Next)}  •  ");
         return output.Append($"0 {Esc(layout.Close)}</font>").ToString();

@@ -19,7 +19,15 @@ Pokud už máš na serveru CounterStrikeSharp a MatchZy, nemusíš nic kompilova
 |---|---|---|---|
 | Vybrat položku | Zpět | Další stránka | Zavřít |
 
-Bez nastavování lze používat `!1` až `!9` a `!0` v chatu. Pro fyzická čísla nad WASD jsou přiložené [volitelné klientské bindy](INSTALACE.md#3-ovládání). Přepisují horní čísla a současně s výběrem menu přepínají herní sloty.
+Hráči nic nestahují. Bez nastavení použij `!mzmenu` a potom `!1` až `!9` nebo `!0` v chatu.
+
+Pro otevření přes **F6** si nejdřív poznamenej původní akci přes `bind F6`. Do konzole hry jednou vlož následující příkaz.
+
+```text
+bind "F6" "css_mzmenu"
+```
+
+Volitelné nastavení horní řady čísel vypíše `!mzbinds` do konzole hry. Zkratky platí i na dalších serverech. Čísla dál přepínají herní sloty. [Nastavení a návrat k původním klávesám](INSTALACE.md#3-ovládání).
 
 ## Změna nabídky
 
@@ -27,7 +35,7 @@ Otevři stažený `editor.html` v prohlížeči. Menu si můžeš vyzkoušet i b
 
 ## Verze a ověření
 
-Verze 0.1.0 se načetla na testovací instanci Linux x64 s CounterStrikeSharp 1.0.381 a MatchZy 0.9.3. Ověřena byla registrace příkazů, navigace a načtení konfigurace. Test s botem zachytil příkaz pod správným uživatelským číslem, ale CounterStrikeSharp odmítl SteamID bota. Vykreslení, fyzické klávesy a dokončení příkazu s přihlášeným hráčem zatím čekají na ověření.
+Verze 0.1.1 se načetla na testovací instanci Linux x64 s CounterStrikeSharp 1.0.381 a MatchZy 0.9.3. Ověřena byla registrace příkazů, navigace a načtení konfigurace. Dřívější test s botem zachytil příkaz pod správným uživatelským číslem, ale CounterStrikeSharp odmítl SteamID bota. Vykreslení, fyzické klávesy a dokončení příkazu s přihlášeným hráčem zatím čekají na ověření. Při vypnutí přes `quit` vrací testovací server chybu 139 i se samotným MatchZy.
 
 ## Pro vývojáře
 

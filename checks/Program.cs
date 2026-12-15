@@ -44,4 +44,18 @@ foreach (var bad in new[] { "ready;quit", "rcon", " css_ready", "timer 1", "unkn
     try { Layout.Read(JsonSerializer.Serialize(changed, new JsonSerializerOptions(JsonSerializerDefaults.Web))); Check(false); }
     catch (InvalidDataException) { Check(true); }
 }
+Check(Menu().Html().Contains("Chat !1–!7"));
+Check(KeyHelp.Open == "bind \"F6\" \"css_mzmenu\"");
+Check(KeyHelp.Numbers.Length < 512);
+foreach (var (line, enable) in new[] { (KeyHelp.Numbers, true), (KeyHelp.Defaults, false) })
+{
+    string[] commands = line.Split("\"; bind \"");
+    Check(commands.Length == 10);
+    for (int slot = 1; slot <= 10; slot++)
+    {
+        int key = slot % 10;
+        string action = enable ? $"css_{key}; slot{slot}" : $"slot{slot}";
+        Check(line.Contains($"bind \"{key}\" \"{action}\""));
+    }
+}
 Console.WriteLine($"Passed {count} checks.");

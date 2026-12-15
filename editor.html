@@ -22,7 +22,7 @@ aside{position:sticky;top:24px}.scene{border-radius:14px;min-height:450px;backgr
 @media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px 10px}section{padding:12px}aside{position:static}.edit{gap:4px}.edit button{padding:7px;min-width:25px}input,select{font-size:14px;padding:9px 6px}.scene{min-height:365px}.edit select{width:25%}}
 </style>
 <main>
-<header><div><h1>MatchZy <span>Radio</span></h1><small>Editor číslovaného menu · 0.1.0</small></div>
+<header><div><h1>MatchZy <span>Radio</span></h1><small>Editor číslovaného menu · 0.1.1</small></div>
 <div class="bar"><label class="file">Načíst JSON<input id="file" type="file" accept=".json" hidden></label><button class="primary" id="save">Stáhnout menu.json</button></div></header>
 <div class="grid">
 <section>
@@ -150,6 +150,7 @@ function render(){
   if(group<0)show(offset+i);else $('status').textContent='MatchZy → css_'+item.command;
  }));
  const foot=document.createElement('footer');view.append(foot);
+ const hint=document.createElement('span');hint.textContent='Chat !1–!7';hint.style.color=doc.footerColor;foot.append(hint);
  if(group>=0||offset)put(foot,8,doc.back,()=>{if(offset){offset-=7;render()}else show(-1,Math.floor(group/7)*7)});
  if(items.length>offset+7)put(foot,9,doc.next,()=>{offset+=7;render()});
  put(foot,0,doc.close,()=>{keys={};view.replaceChildren(button('Otevřít menu',()=>show(-1)));$('status').textContent='Menu zavřeno.'});

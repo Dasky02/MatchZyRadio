@@ -7,7 +7,7 @@ namespace MatchZyRadio;
 public sealed class Plugin : BasePlugin
 {
     public override string ModuleName => "MatchZyRadio";
-    public override string ModuleVersion => "0.1.0";
+    public override string ModuleVersion => "0.1.1";
     public override string ModuleAuthor => "MatchZyRadio contributors";
     private Layout layout = null!;
     private readonly Dictionary<int, Window> open = [];
@@ -21,6 +21,24 @@ public sealed class Plugin : BasePlugin
             {
                 if (player is { IsValid: true, IsBot: false, IsHLTV: false }) Open(player);
             });
+
+        AddCommand("css_mzbinds", "Show optional CS2 key bindings", (player, _) =>
+        {
+            if (player is { IsValid: false } or { IsBot: true } or { IsHLTV: true }) return;
+            void Line(string text)
+            {
+                if (player == null) Server.PrintToConsole(text + "\n");
+                else player.PrintToConsole(text);
+            }
+            player?.PrintToChat(" [MatchZyRadio] Otevři konzoli. Zkopíruj jen požadovaný řádek. Původní bindy si nejdřív ulož.");
+            Line("[MatchZyRadio] Volitelné. Příkazy přepíšou nastavení i pro jiné servery. Původní bindy vypíše key_listboundkeys.");
+            Line("Otevření menu přes F6 (původní akci zjistíš příkazem bind F6)");
+            Line(KeyHelp.Open);
+            Line("Čísla 1 až 0 pro volby i přepínání slotů");
+            Line(KeyHelp.Numbers);
+            Line("Obnovení výchozích slotů čísel bez vlastních úprav");
+            Line(KeyHelp.Defaults);
+        });
 
         // CounterStrikeSharp handles css_1 through css_9 for the active menu.
         AddCommand("css_0", "Close MatchZyRadio", (player, _) =>
@@ -59,6 +77,7 @@ public sealed class Plugin : BasePlugin
         var panel = new Window(this, player, uid, new Radio(layout, Server.TickedTime));
         open[player.Slot] = panel;
         MenuManager.GetActiveMenus()[player.Handle] = panel;
+        player.PrintToChat(" [MatchZyRadio] V chatu použij !1 až !7, !8 zpět, !9 dál, !0 zavřít. Nastavení F6 a čísel najdeš přes !mzbinds.");
         panel.Display();
     }
 

@@ -1,4 +1,4 @@
-# Instalace MatchZyRadio 0.1.0
+# Instalace MatchZyRadio 0.1.1
 
 MatchZyRadio přidá do CS2 české menu pro ovládání MatchZy. Pokud už na serveru funguje MatchZy, stačí nahrát jednu složku a server restartovat.
 
@@ -13,7 +13,7 @@ Ověřená sestava pro načtení pluginu používá Linux x64, CounterStrikeShar
 1. Rozbal instalační ZIP. Pokud máš ZIP z GitHubu, otevři v něm složku projektu.
 2. Mezi zápasy zastav server. Při aktualizaci si nejdřív ulož kopii svého `menu.json`.
 3. Přes správce souborů hostingu nebo SFTP nahraj složku `addons` do `game/csgo/`. **Sluč obsah s existující složkou `addons`**. Pokud hosting nabízí jen přepsání celé složky, nahraj přímo složku `MatchZyRadio` do `game/csgo/addons/counterstrikesharp/plugins/`.
-4. Zkontroluj výsledné umístění tří souborů.
+4. Zkontroluj umístění tří provozních souborů. Serverový ZIP obsahuje ve stejné složce i návod a licenci.
 
 ```text
 game/csgo/addons/counterstrikesharp/plugins/MatchZyRadio/
@@ -38,24 +38,37 @@ Menu otevřeš přes `!mzmenu`, `!radio` nebo `!menu`. V herní konzoli použij 
 
 Například ve výchozím menu volba **6 → 1** označí hráče jako připraveného v rozcvičce. V tréninku **5 → 4** zapne nebo zastaví osobní stopky. Dostupnost každé akce a oprávnění kontroluje MatchZy. Hláška „Volba“ potvrzuje výběr v menu. Příkaz závislý na jiném režimu může MatchZy ignorovat.
 
-### Volitelné klávesy nad WASD
+### Otevření menu přes F6
 
-Tento krok provádí každý hráč na vlastním počítači. Ovládání v chatu funguje i bez něj.
+Hráči nemusí nic instalovat ani stahovat. Menu jde ovládat přes chat s výchozím nastavením CS2. Pokud chceš klávesovou zkratku, nastav si ji jednou v konzoli **vlastní hry**. Nastavení platí i na jiných serverech. Server hráčům klávesy nemění.
 
-1. V herní konzoli si vypiš `key_listboundkeys` a poznamenej si vlastní nastavení čísel. Následující krok přepíše horních deset čísel i pro jiné servery.
-2. Ve Steamu otevři u CS2 správu hry a procházení místních souborů. Oba soubory z `client/` zkopíruj do `game/csgo/cfg/`.
-3. V konzoli hry spusť `exec mzradio`. Stisk čísla provede volbu menu a současně přepne běžný herní slot. Numpad zůstane beze změny.
-4. Výchozí herní sloty vrátíš přes `exec mzdefaults`. Vlastní předchozí bindy obnov podle poznámek z prvního kroku.
+1. Zadej `bind F6` a poznamenej si původní funkci.
+2. Vlož následující řádek a potvrď ho Enterem.
+
+```text
+bind "F6" "css_mzmenu"
+```
+
+3. Zavři konzoli a na serveru s MatchZyRadio stiskni F6. Čísla se tím nemění.
+4. Pokud byla F6 původně volná, zkratku odebereš přes `unbind F6`. Jinak vrať původní funkci pomocí `bind "F6" "původní příkaz"`.
+
+### Volitelná horní řada čísel bez stahování
+
+1. V konzoli CS2 si přes `key_listboundkeys` vypiš a ulož vlastní nastavení čísel. Následující změna přepíše horních deset čísel i pro ostatní servery.
+2. Do chatu napiš `!mzbinds` nebo v konzoli zadej `css_mzbinds`. Příkaz jen vypíše nápovědu do konzole. Vyber si řádek pro čísla, zkopíruj ho celý do vstupu konzole a potvrď.
+3. Čísla 1 až 0 pak vybírají položky a zároveň přepínají běžné herní sloty. Při sledování může hra používat vlastní klávesy. Numpad zůstává beze změny.
+4. Pro návrat na standardní sloty použij poslední řádek z výpisu `!mzbinds`. Předchozí vlastní bindy obnov podle poznámek z prvního kroku.
 
 ## 4. Úprava nabídky
 
-Otevři `editor.html` v prohlížeči. Při úpravě stávající nabídky nejdřív načti její `menu.json`. Uprav názvy, pořadí, barvy nebo příkazy a stáhni výsledek. Nahraď `menu.json` vedle DLL. V konzoli **serveru** spusť `mzradio_reload`. Při chybě zůstane v paměti poslední platná konfigurace. Chybný soubor oprav před restartem.
+Volitelný `editor.html` je ve zdrojovém ZIPu. Otevři ho v prohlížeči na svém počítači. Při úpravě stávající nabídky nejdřív načti její `menu.json`. Uprav názvy, pořadí, barvy nebo příkazy a stáhni výsledek. Nahraď `menu.json` vedle DLL. V konzoli **serveru** spusť `mzradio_reload`. Při chybě zůstane v paměti poslední platná konfigurace. Chybný soubor oprav před restartem.
 
 ## Když se menu neotevře
 
+- Pokud funguje `!mzmenu`, ale F6 nereaguje, ověř v konzoli hry přes `bind F6`, že vrátí `css_mzmenu`. Na některých klávesnicích je potřeba stisknout Fn + F6.
 - Pokud chybí plugin v `css_plugins list`, ověř cestu včetně velikosti písmen. Častá chyba je dvojí `addons/addons/`. Logy najdeš v `game/csgo/addons/counterstrikesharp/logs/`.
 - Pokud funguje `!mzmenu`, ale nefunguje `!menu`, zkontroluj konflikt s dalším správcem menu.
-- Pokud funguje `!1`, ale samotná klávesa 1 ne, ověř umístění souborů na počítači hráče a spusť `exec mzradio`.
+- Pokud funguje `!1`, ale samotná klávesa 1 ne, zkontroluj `bind 1` a postupuj podle `!mzbinds`.
 - Pokud se objeví hláška „Volba“ bez výsledku, zkus stejný příkaz přímo v chatu a ověř aktuální režim a oprávnění v MatchZy.
 
 ## Odinstalace
