@@ -2,7 +2,7 @@
 
 České číslované menu pro **MatchZy** na CS2. Příkaz `!mzmenu` otevře tréninkové nástroje, připravenost, pauzy a další volby. Doplněk pošle vybraný příkaz jménem hráče, takže o oprávněních dál rozhoduje MatchZy.
 
-**[Stáhnout ZIP včetně hotové DLL](https://github.com/Dasky02/MatchZyRadio/archive/refs/heads/main.zip)** · **[Instalace krok za krokem](INSTALACE.md)**
+**[Stáhnout instalační ZIP pro server](https://raw.githubusercontent.com/Dasky02/MatchZyRadio/main/dist/MatchZyRadio-0.1.1-server.zip)** · **[Instalace krok za krokem](INSTALACE.md)**
 
 ## Rychlá instalace
 
@@ -31,7 +31,7 @@ Volitelné nastavení horní řady čísel vypíše `!mzbinds` do konzole hry. Z
 
 ## Změna nabídky
 
-Otevři stažený `editor.html` v prohlížeči. Menu si můžeš vyzkoušet i bez serveru. Klikni do náhledu nebo mimo textová pole stiskni 6 a pak 1. Náhled ukáže příkaz pro připravenost hráče. Uprav text, barvy a pořadí položek. Stáhni `menu.json` a nahraj ho vedle DLL. V konzoli serveru spusť `mzradio_reload`.
+Stáhni [editor.html](https://github.com/Dasky02/MatchZyRadio/raw/refs/heads/main/editor.html) ze zdrojového kódu a otevři ho v prohlížeči. Menu si můžeš vyzkoušet i bez serveru. Klikni do náhledu nebo mimo textová pole stiskni 6 a pak 1. Náhled ukáže příkaz pro připravenost hráče. Uprav text, barvy a pořadí položek. Stáhni `menu.json` a nahraj ho vedle DLL. V konzoli serveru spusť `mzradio_reload`.
 
 ## Verze a ověření
 
