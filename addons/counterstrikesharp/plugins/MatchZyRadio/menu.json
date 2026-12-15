@@ -1,0 +1,78 @@
+{
+  "title": "MatchZy",
+  "titleColor": "#64E5D1",
+  "keyColor": "#FFCB66",
+  "textColor": "#F5F7FA",
+  "footerColor": "#B9D7ED",
+  "timeoutSeconds": 30,
+  "back": "Zpět",
+  "next": "Další",
+  "close": "Zavřít",
+  "groups": [
+    {
+      "label": "Granáty a hody",
+      "items": [
+        { "label": "Náhled hodu", "command": "traj" },
+        { "label": "Zopakovat poslední hod", "command": "rethrow" },
+        { "label": "Zpět na místo hodu", "command": "last" },
+        { "label": "Seznam uložených hodů", "command": "listnades" },
+        { "label": "Vyčistit mapu od granátů", "command": "clear" }
+      ]
+    },
+    {
+      "label": "Tréninkoví boti",
+      "items": [
+        { "label": "Přidat bota", "command": "bot" },
+        { "label": "Přidat bota v podřepu", "command": "crouchbot" },
+        { "label": "Odebrat boty", "command": "nobots" }
+      ]
+    },
+    {
+      "label": "Boosty a podřep",
+      "items": [
+        { "label": "Boost ve stoje", "command": "boost" },
+        { "label": "Boost v podřepu", "command": "crouchboost" }
+      ]
+    },
+    {
+      "label": "Pohyb a ochrana",
+      "items": [
+        { "label": "Nesmrtelnost", "command": "god" },
+        { "label": "Bez oslepení", "command": "noflash" },
+        { "label": "Kolize spoluhráčů", "command": "solid" },
+        { "label": "Zobrazit spawny", "command": "showspawns" },
+        { "label": "Skrýt spawny", "command": "hidespawns" }
+      ]
+    },
+    {
+      "label": "Pozice a stopky",
+      "items": [
+        { "label": "Uložit polohu", "command": "savepos" },
+        { "label": "Načíst polohu", "command": "loadpos" },
+        { "label": "Návrat na místo hodu", "command": "last" },
+        { "label": "Spustit / zastavit stopky", "command": "timer" }
+      ]
+    },
+    {
+      "label": "Zápas",
+      "items": [
+        { "label": "Jsem připraven", "command": "ready" },
+        { "label": "Zrušit připravenost", "command": "unready" },
+        { "label": "Taktická pauza", "command": "tac" },
+        { "label": "Technická pauza", "command": "tech" },
+        { "label": "Pokračovat", "command": "unpause" },
+        { "label": "Ponechat strany", "command": "stay" },
+        { "label": "Vyměnit strany", "command": "switch" }
+      ]
+    },
+    {
+      "label": "Režim a nápověda",
+      "items": [
+        { "label": "Nápověda MatchZy", "command": "help" },
+        { "label": "Nastavení zápasu", "command": "settings" },
+        { "label": "Zapnout trénink (admin)", "command": "prac" },
+        { "label": "Ukončit trénink (admin)", "command": "exitprac" }
+      ]
+    }
+  ]
+}

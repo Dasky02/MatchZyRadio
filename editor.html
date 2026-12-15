@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchZy Radio · Editor menu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161d;color:#eef3f8;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:36px 26px}header,.bar,.edit,.pal{display:flex;align-items:center;gap:8px}header{justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.7px}h1 span{color:#68e0ce}h2{font-size:17px;margin:6px 0 15px}
+small,.hint,label{color:#acc0d2;font-size:13px}.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:24px;align-items:start}
+section{padding:21px;border:1px solid #314151;border-radius:14px;background:#17212c}button,input,select,.file{font:inherit;color:inherit;background:#101923;padding:9px 11px;border:1px solid #354658;border-radius:7px;min-width:0}
+button,.file,select,input[type=color]{cursor:pointer}button:hover,.file:hover,input:focus,select:focus{border-color:#64e5d1}button:disabled{opacity:.3;cursor:default}
+.primary{font-weight:700;background:#64e5d1;color:#0f2026}input[type=text],select{width:100%}input[type=color]{width:34px;height:30px;padding:2px;vertical-align:middle}
+.pal{flex-wrap:wrap;gap:14px;margin:16px 0}.pal label{display:flex;gap:5px;align-items:center}
+.edit{margin-bottom:7px}.edit button{padding:9px;min-width:32px}.edit input{flex:1}.edit select{width:30%;font-size:13px}
+#rows{margin:15px 0 12px}.bar{flex-wrap:wrap}.bar label{font-size:15px;color:#eef3f8}
+aside{position:sticky;top:24px}.scene{border-radius:14px;min-height:450px;background:linear-gradient(150deg,#45677d,#b09c82 48%,#594e4d);display:grid;place-items:center;padding:20px;box-shadow:inset 0 0 140px #111a273d}
+#view{width:min(100%,360px);padding:21px 16px;border-radius:8px;background:#0b111bc9;box-shadow:0 12px 55px #131c2c50;font:600 19px/1.4 Arial,sans-serif;text-shadow:0 1px 3px #000;overflow-wrap:anywhere}
+#view b{display:block;font-size:23px;margin:0 0 12px;text-align:center}#view button{display:flex;align-items:center;text-align:left;gap:15px;border:none;background:none;width:100%;padding:5px 10px;text-shadow:inherit}
+#view button:hover{background:#ffffff18}#view em{font-weight:bold;font-style:normal}#view footer{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap}#view footer button{font:600 14px Arial,sans-serif;width:auto;gap:5px}
+#status{margin-top:13px;color:#8ce5d8;min-height:26px}aside .hint{margin-top:9px}#err{color:#ffb57d}.gap{margin:16px 0}#title{font-weight:600}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px 10px}section{padding:12px}aside{position:static}.edit{gap:4px}.edit button{padding:7px;min-width:25px}input,select{font-size:14px;padding:9px 6px}.scene{min-height:365px}.edit select{width:25%}}
+</style>
+<main>
+<header><div><h1>MatchZy <span>Radio</span></h1><small>Editor číslovaného menu · 0.1.0</small></div>
+<div class="bar"><label class="file">Načíst JSON<input id="file" type="file" accept=".json" hidden></label><button class="primary" id="save">Stáhnout menu.json</button></div></header>
+<div class="grid">
+<section>
+<h2>Vzhled</h2>
+<div class="bar"><label style="flex:1">Nadpis<input type="text" maxlength="42" id="title"></label><label>Čas v sekundách<br><input type="number" id="secs" min="5" max="120" style="width:118px"></label></div>
+<div class="pal" id="colors"></div>
+<hr class="gap" style="border:0;border-top:1px solid #314151">
+<h2>Položky a pořadí</h2>
+<select id="group" aria-label="Upravovaná stránka"></select>
+<div id="rows"></div>
+<div class="bar"><button id="add">+ Přidat</button><button id="top">Hlavní nabídka</button></div>
+<p class="hint gap">Názvy upravíš přímo v řádcích. Šipky mění pořadí. Ve skupině můžeš každému řádku přiřadit příkaz MatchZy.</p>
+<p id="err" role="alert"></p>
+</section>
+<aside>
+<div class="scene"><div id="view"></div></div>
+<p id="status" role="status"></p>
+<p class="hint">Klikni na položku nebo stiskni číslo mimo textové pole. Náhled ukazuje cílové příkazy bez připojení k serveru. Ve hře se vzhled může mírně lišit.</p>
+<p class="hint">Po stažení nahraď soubor ve složce pluginu MatchZyRadio. V serverové konzoli spusť <strong>mzradio_reload</strong>.</p>
+</aside>
+</div>
+</main>
+<script type="application/json" id="defaults">{
+  "title": "MatchZy",
+  "titleColor": "#64E5D1",
+  "keyColor": "#FFCB66",
+  "textColor": "#F5F7FA",
+  "footerColor": "#B9D7ED",
+  "timeoutSeconds": 30,
+  "back": "Zpět",
+  "next": "Další",
+  "close": "Zavřít",
+  "groups": [
+    {
+      "label": "Granáty a hody",
+      "items": [
+        { "label": "Náhled hodu", "command": "traj" },
+        { "label": "Zopakovat poslední hod", "command": "rethrow" },
+        { "label": "Zpět na místo hodu", "command": "last" },
+        { "label": "Seznam uložených hodů", "command": "listnades" },
+        { "label": "Vyčistit mapu od granátů", "command": "clear" }
+      ]
+    },
+    {
+      "label": "Tréninkoví boti",
+      "items": [
+        { "label": "Přidat bota", "command": "bot" },
+        { "label": "Přidat bota v podřepu", "command": "crouchbot" },
+        { "label": "Odebrat boty", "command": "nobots" }
+      ]
+    },
+    {
+      "label": "Boosty a podřep",
+      "items": [
+        { "label": "Boost ve stoje", "command": "boost" },
+        { "label": "Boost v podřepu", "command": "crouchboost" }
+      ]
+    },
+    {
+      "label": "Pohyb a ochrana",
+      "items": [
+        { "label": "Nesmrtelnost", "command": "god" },
+        { "label": "Bez oslepení", "command": "noflash" },
+        { "label": "Kolize spoluhráčů", "command": "solid" },
+        { "label": "Zobrazit spawny", "command": "showspawns" },
+        { "label": "Skrýt spawny", "command": "hidespawns" }
+      ]
+    },
+    {
+      "label": "Pozice a stopky",
+      "items": [
+        { "label": "Uložit polohu", "command": "savepos" },
+        { "label": "Načíst polohu", "command": "loadpos" },
+        { "label": "Návrat na místo hodu", "command": "last" },
+        { "label": "Spustit / zastavit stopky", "command": "timer" }
+      ]
+    },
+    {
+      "label": "Zápas",
+      "items": [
+        { "label": "Jsem připraven", "command": "ready" },
+        { "label": "Zrušit připravenost", "command": "unready" },
+        { "label": "Taktická pauza", "command": "tac" },
+        { "label": "Technická pauza", "command": "tech" },
+        { "label": "Pokračovat", "command": "unpause" },
+        { "label": "Ponechat strany", "command": "stay" },
+        { "label": "Vyměnit strany", "command": "switch" }
+      ]
+    },
+    {
+      "label": "Režim a nápověda",
+      "items": [
+        { "label": "Nápověda MatchZy", "command": "help" },
+        { "label": "Nastavení zápasu", "command": "settings" },
+        { "label": "Zapnout trénink (admin)", "command": "prac" },
+        { "label": "Ukončit trénink (admin)", "command": "exitprac" }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const colors={titleColor:'Nadpis',keyColor:'Čísla',textColor:'Text',footerColor:'Navigace'};
+const allowed=["boost", "bot", "clear", "crouchboost", "crouchbot", "ct", "exitprac", "god", "help", "hidespawns", "impacts", "last", "listnades", "loadpos", "nobots", "noflash", "prac", "ready", "rethrow", "savepos", "settings", "showspawns", "solid", "spec", "stay", "switch", "t", "tac", "tech", "timer", "traj", "unpause", "unready"];
+let doc=JSON.parse($('defaults').textContent), group=-1, offset=0, keys={};
+const list=()=>group<0?doc.groups:doc.groups[group].items;
+const button=(txt,fn,tip=txt)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;b.title=tip;return b};
+function valid(d){
+ const label=x=>typeof x==='string'&&x.trim().length>0&&x.length<=42&&!/[\x00-\x1f\x7f-\x9f]/.test(x);
+ const array=x=>Array.isArray(x)&&x.length>0&&x.length<=35;
+ const exact=(o,names)=>o&&Object.keys(o).sort().join(',')===names.sort().join(',');
+ return exact(d,Object.keys(JSON.parse($('defaults').textContent)))&&['title','back','next','close'].every(k=>label(d[k]))&&Number.isInteger(d.timeoutSeconds)&&d.timeoutSeconds>=5&&d.timeoutSeconds<=120&&Object.keys(colors).every(k=>/^#[a-fA-F0-9]{6}$/.test(d[k]))&&array(d.groups)&&d.groups.every(g=>exact(g,['label','items'])&&label(g.label)&&array(g.items)&&g.items.every(e=>exact(e,['label','command'])&&label(e.label)&&allowed.includes(e.command)));
+}
+function render(){
+ const view=$('view'),items=list();keys={};view.replaceChildren();
+ const h=document.createElement('b');h.style.color=doc.titleColor;
+ h.textContent=(group<0?doc.title:doc.groups[group].label)+(items.length>7?'  '+(offset/7+1)+'/'+Math.ceil(items.length/7):'');view.append(h);
+ function put(parent,n,text,fn){
+  const b=button('',fn,text);b.style.color=parent===view?doc.textColor:doc.footerColor;
+  const number=document.createElement('em');number.textContent=n;if(parent===view)number.style.color=doc.keyColor;b.append(number,document.createTextNode(text));parent.append(b);keys[n]=fn;
+ }
+ items.slice(offset,offset+7).forEach((item,i)=>put(view,i+1,item.label,()=>{
+  if(group<0)show(offset+i);else $('status').textContent='MatchZy → css_'+item.command;
+ }));
+ const foot=document.createElement('footer');view.append(foot);
+ if(group>=0||offset)put(foot,8,doc.back,()=>{if(offset){offset-=7;render()}else show(-1,Math.floor(group/7)*7)});
+ if(items.length>offset+7)put(foot,9,doc.next,()=>{offset+=7;render()});
+ put(foot,0,doc.close,()=>{keys={};view.replaceChildren(button('Otevřít menu',()=>show(-1)));$('status').textContent='Menu zavřeno.'});
+}
+function show(index,start=0){
+ group=index;offset=start;
+ $('status').textContent='Náhled  ·  '+(group<0?'Hlavní nabídka':doc.groups[group].label);
+ $('group').replaceChildren(new Option('Hlavní nabídka','-1'),...doc.groups.map((g,i)=>new Option(g.label,i)));
+ $('group').value=group;
+ const items=list();$('rows').replaceChildren();
+ items.forEach((item,i)=>{
+  const row=document.createElement('div');row.className='edit';
+  const label=document.createElement('input');label.type='text';label.value=item.label;label.maxLength=42;label.setAttribute('aria-label','Název '+(i+1));
+  label.oninput=()=>{item.label=label.value;if(group<0)$('group').options[i+1].text=label.value;offset=Math.floor(i/7)*7;render()};
+  row.append(label);
+  if(group>=0){const s=document.createElement('select');s.setAttribute('aria-label','Příkaz '+(i+1));allowed.forEach(key=>s.add(new Option(key,key)));s.value=item.command;s.onchange=()=>item.command=s.value;row.append(s)}
+  for(const [text,step] of [['↑',-1],['↓',1]]){
+   const b=button(text,()=>{const j=i+step;[items[i],items[j]]=[items[j],items[i]];show(group,Math.floor(j/7)*7)},step<0?'Nahoru':'Dolů');
+   b.disabled=!items[i+step];row.append(b);
+  }
+  const del=button('×',()=>{if(group<0&&!confirm('Odebrat skupinu včetně všech položek?'))return;items.splice(i,1);show(group)},'Odebrat');del.disabled=items.length===1;
+  row.append(del);$('rows').append(row);
+ });
+ $('add').disabled=items.length>=35;
+ $('add').textContent=group<0?'+ Přidat skupinu':'+ Přidat položku';
+ $('top').hidden=group<0;render();
+}
+function load(){
+ $('title').value=doc.title;$('secs').value=doc.timeoutSeconds;$('colors').replaceChildren();
+ for(const [name,text] of Object.entries(colors)){
+  const l=document.createElement('label'),i=document.createElement('input');i.type='color';i.value=doc[name];i.oninput=()=>{doc[name]=i.value;render()};l.append(i,text);$('colors').append(l);
+ }
+ show(-1);
+}
+$('title').oninput=e=>{doc.title=e.target.value;render()};
+$('secs').oninput=e=>doc.timeoutSeconds=Number(e.target.value);
+$('group').onchange=e=>{show(Number(e.target.value));e.target.blur()};
+$('add').onclick=()=>{const item={label:'Nápověda',command:'help'};list().push(group<0?{label:'Nová skupina',items:[item]}:item);show(group,Math.floor((list().length-1)/7)*7)};
+$('top').onclick=()=>show(-1);
+document.addEventListener('keydown',e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!['INPUT','SELECT'].includes(e.target.tagName)&&Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}});
+$('save').onclick=()=>{
+ if(!valid(doc)){$('err').textContent='Zkontroluj názvy položek a čas v rozsahu 5 až 120 sekund.';return}
+ $('err').textContent='';const link=document.createElement('a');link.download='menu.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+$('file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!valid(d))throw Error();doc=d;$('err').textContent='';load()}catch{$('err').textContent='Soubor nemá očekávaný formát MatchZyRadio.'}e.target.value=''};
+load();
+</script>
+</html>
