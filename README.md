@@ -4,6 +4,8 @@
 
 **[Stáhnout ZIP 0.1.2 pro server](dist/MatchZyRadio-0.1.2-server.zip?raw=true)** · **[Bindy pro hráče](dist/MatchZyRadio-0.1.2-binds.zip?raw=true)** · **[Instalace krok za krokem](INSTALACE.md)**
 
+**Pokud server po restartu nenaběhl**, ponech rádio mimo automatické načítání. Pro test na kopii serveru použij [ZIP pro ruční start](dist/MatchZyRadio-0.1.2-manual.zip?raw=true) a [návod k ručnímu načtení](RUCNI-START.md). Tento balíček se používá samostatně. Nekombinuj ho s běžnou instalací.
+
 ## Rychlá instalace
 
 Pokud už máš na serveru CounterStrikeSharp a MatchZy, nemusíš nic kompilovat.
@@ -43,6 +45,6 @@ Na Linuxu x64 s CounterStrikeSharp 1.0.381 a MatchZy 0.9.3 prošlo pět startů 
 
 ## Pro vývojáře
 
-S .NET 8 SDK spusť v Bash `bash build.sh`. Skript sestaví DLL ze složky `src`, spustí kontroly v `checks` a připraví `artifacts/addons`. Pro aktualizaci distribuované složky `addons` a obou ZIPů v `dist` spusť `bash build.sh --package` s Pythonem 3. Seznam povolených příkazů upravuj v `src/Radio.cs` i v `editor.html`.
+S .NET 8 SDK spusť v Bash `bash build.sh`. Skript sestaví DLL ze složky `src`, spustí kontroly v `checks` a připraví `artifacts/addons`. Pro aktualizaci distribuované složky `addons` a všech tří ZIPů v `dist` spusť `bash build.sh --package` s Pythonem 3. Seznam povolených příkazů upravuj v `src/Radio.cs` i v `editor.html`.
 
 [Licence MIT](LICENSE) se vztahuje na tento doplněk. MatchZy, Metamod a CounterStrikeSharp se instalují zvlášť.

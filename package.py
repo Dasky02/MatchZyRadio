@@ -35,3 +35,10 @@ for name in ("LICENSE", "INSTALACE.md"):
 package("server", server)
 package("binds", {Path(name): (root / "client" / name).read_bytes()
                   for name in ("mzradio.cfg", "mzdefaults.cfg")})
+
+# Keep the optional, manually loaded build outside the plugin discovery tree.
+manual = Path("addons/counterstrikesharp/manual/MatchZyRadio")
+manual_files = {manual / path.name: data for path, data in server.items()
+                if path.name != "INSTALACE.md"}
+manual_files[Path("RUCNI-START.md")] = (root / "RUCNI-START.md").read_bytes()
+package("manual", manual_files)

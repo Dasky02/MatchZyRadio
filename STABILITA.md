@@ -34,3 +34,11 @@ Na stejné instalaci proběhlo pět startů. Po každém startu jsme zkontrolova
 - Před předáním se kontroluje instance MatchZy, trénink, připojení a totožnost hráče. Při ukončení mapy a odpojení se zruší čekající volby bez zápisu do HUD odpojeného hráče. Výjimka při zpracování ticku vypne rádio a zvýší `faults`.
 - `bash build.sh` provedl 802 kontrol. Zahrnují všech 35 výchozích položek, hodnoty parametrů, rychlé opakování vstupů, 100 000 pokusů o zařazení voleb do 64 slotů a zákaz opakovaného vstupu do fronty. Editor prošel deseti cestami v prohlížeči.
 - V oddělené simulaci s náhradou rozhraní hry jsme ověřili odpojení, výměnu hráče na stejném slotu, změnu režimu, opětovné načtení MatchZy a zavření 64 nabídek. Na skutečném serveru proběhly konzolové testy bez hráčů. Ovládání F6 bylo hráčem ověřeno na předchozí testovací sestavě. U této verze ještě zbývá zkouška s hráči a dalšími pluginy konkrétního hostingu.
+
+## Aktualizace a ruční načtení
+
+Při přechodu z 0.1.1 na 0.1.2 naběhl server s původním menu i po výměně celé složky. Při testu se zálohou uloženou v `plugins/backup/MatchZyRadio/` načetl CounterStrikeSharp také záložní DLL. Při dvou kopiích 0.1.2 se odpověď na `mzradio_status` vypsala dvakrát. Úplný výpadek jsme v tomto testu nepozorovali. Zálohy proto ukládej mimo strom `plugins`.
+
+Při potížích s automatickým startem lze zkusit [ruční načtení](RUCNI-START.md). Balíček obsahuje stejné provozní soubory jako 0.1.2, umístěné mimo strom automaticky načítaných pluginů.
+
+Na zkušebním serveru s ručním balíčkem proběhly tři starty. Při každém z nich se automaticky načetl pouze MatchZy. Při prvních dvou bězích jsme po načtení mapy zapnuli rádio ručně a ověřili přechod do tréninku. Při druhém běhu jsme ho také za provozu vypnuli. Na lokální dotaz A2S_INFO server odpověděl před zapnutím, po zapnutí i po vypnutí rádia. Síťový dotaz ověřuje dostupnost serveru pro výpis informací. Připojení hráče přes hosting je třeba ověřit zvlášť. Při ukončení procesu přes `quit` přetrvává výše popsaná chyba 139.
