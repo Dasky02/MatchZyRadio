@@ -22,7 +22,7 @@ aside{position:sticky;top:24px}.scene{border-radius:14px;min-height:450px;backgr
 @media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px 10px}section{padding:12px}aside{position:static}.edit{gap:4px}.edit button{padding:7px;min-width:25px}input,select{font-size:14px;padding:9px 6px}.scene{min-height:365px}.edit select{width:25%}}
 </style>
 <main>
-<header><div><h1>MatchZy <span>Radio</span></h1><small>Editor číslovaného menu · 0.1.1</small></div>
+<header><div><h1>MatchZy <span>Radio</span></h1><small>Editor číslovaného menu · 0.1.2</small></div>
 <div class="bar"><label class="file">Načíst JSON<input id="file" type="file" accept=".json" hidden></label><button class="primary" id="save">Stáhnout menu.json</button></div></header>
 <div class="grid">
 <section>
@@ -40,7 +40,7 @@ aside{position:sticky;top:24px}.scene{border-radius:14px;min-height:450px;backgr
 <aside>
 <div class="scene"><div id="view"></div></div>
 <p id="status" role="status"></p>
-<p class="hint">Klikni na položku nebo stiskni číslo mimo textové pole. Náhled ukazuje cílové příkazy bez připojení k serveru. Ve hře se vzhled může mírně lišit.</p>
+<p class="hint">Klikni na položku nebo stiskni číslo mimo textové pole. Náhled ukazuje cílové příkazy bez připojení k serveru. Ukázka počítá s Mirage a hráčem CT. Na serveru se spawny řídí mapou a týmem. Rádio je dostupné jen v tréninku.</p>
 <p class="hint">Po stažení nahraď soubor ve složce pluginu MatchZyRadio. V serverové konzoli spusť <strong>mzradio_reload</strong>.</p>
 </aside>
 </div>
@@ -57,68 +57,178 @@ aside{position:sticky;top:24px}.scene{border-radius:14px;min-height:450px;backgr
   "close": "Zavřít",
   "groups": [
     {
-      "label": "Granáty a hody",
+      "label": "Spawns",
       "items": [
-        { "label": "Náhled hodu", "command": "traj" },
-        { "label": "Zopakovat poslední hod", "command": "rethrow" },
-        { "label": "Zpět na místo hodu", "command": "last" },
-        { "label": "Seznam uložených hodů", "command": "listnades" },
-        { "label": "Vyčistit mapu od granátů", "command": "clear" }
+        {
+          "label": ".spawn",
+          "command": "spawn"
+        },
+        {
+          "label": ".ctspawn",
+          "command": "ctspawn"
+        },
+        {
+          "label": ".tspawn",
+          "command": "tspawn"
+        },
+        {
+          "label": ".bestspawn",
+          "command": "bestspawn"
+        },
+        {
+          "label": ".worstspawn",
+          "command": "worstspawn"
+        }
       ]
     },
     {
-      "label": "Tréninkoví boti",
+      "label": "Bots",
       "items": [
-        { "label": "Přidat bota", "command": "bot" },
-        { "label": "Přidat bota v podřepu", "command": "crouchbot" },
-        { "label": "Odebrat boty", "command": "nobots" }
+        {
+          "label": ".bot",
+          "command": "bot"
+        },
+        {
+          "label": ".nobots",
+          "command": "nobots"
+        },
+        {
+          "label": ".crouchbot",
+          "command": "crouchbot"
+        },
+        {
+          "label": ".boost",
+          "command": "boost"
+        },
+        {
+          "label": ".crouchboost",
+          "command": "crouchboost"
+        }
       ]
     },
     {
-      "label": "Boosty a podřep",
+      "label": "Nades",
       "items": [
-        { "label": "Boost ve stoje", "command": "boost" },
-        { "label": "Boost v podřepu", "command": "crouchboost" }
+        {
+          "label": ".loadnade",
+          "command": "loadnade"
+        },
+        {
+          "label": ".savenade",
+          "command": "savenade"
+        },
+        {
+          "label": ".importnade",
+          "command": "importnade"
+        },
+        {
+          "label": ".listnades",
+          "command": "listnades"
+        }
       ]
     },
     {
-      "label": "Pohyb a ochrana",
+      "label": "Nade Throw",
       "items": [
-        { "label": "Nesmrtelnost", "command": "god" },
-        { "label": "Bez oslepení", "command": "noflash" },
-        { "label": "Kolize spoluhráčů", "command": "solid" },
-        { "label": "Zobrazit spawny", "command": "showspawns" },
-        { "label": "Skrýt spawny", "command": "hidespawns" }
+        {
+          "label": ".rethrow",
+          "command": "rethrow"
+        },
+        {
+          "label": ".throwindex <index>",
+          "command": "throwindex"
+        },
+        {
+          "label": ".lastindex",
+          "command": "lastindex"
+        },
+        {
+          "label": ".delay <number>",
+          "command": "delay"
+        }
       ]
     },
     {
-      "label": "Pozice a stopky",
+      "label": "Utility & Toggles",
       "items": [
-        { "label": "Uložit polohu", "command": "savepos" },
-        { "label": "Načíst polohu", "command": "loadpos" },
-        { "label": "Návrat na místo hodu", "command": "last" },
-        { "label": "Spustit / zastavit stopky", "command": "timer" }
+        {
+          "label": ".clear",
+          "command": "clear"
+        },
+        {
+          "label": ".fastforward",
+          "command": "fastforward"
+        },
+        {
+          "label": ".last",
+          "command": "last"
+        },
+        {
+          "label": ".back",
+          "command": "back"
+        },
+        {
+          "label": ".solid",
+          "command": "solid"
+        },
+        {
+          "label": ".impacts",
+          "command": "impacts"
+        },
+        {
+          "label": ".traj",
+          "command": "traj"
+        }
       ]
     },
     {
-      "label": "Zápas",
+      "label": "Utility & Toggles",
       "items": [
-        { "label": "Jsem připraven", "command": "ready" },
-        { "label": "Zrušit připravenost", "command": "unready" },
-        { "label": "Taktická pauza", "command": "tac" },
-        { "label": "Technická pauza", "command": "tech" },
-        { "label": "Pokračovat", "command": "unpause" },
-        { "label": "Ponechat strany", "command": "stay" },
-        { "label": "Vyměnit strany", "command": "switch" }
+        {
+          "label": ".savepos",
+          "command": "savepos"
+        },
+        {
+          "label": ".loadpos",
+          "command": "loadpos"
+        }
       ]
     },
     {
-      "label": "Režim a nápověda",
+      "label": "Sides & Others",
       "items": [
-        { "label": "Nápověda MatchZy", "command": "help" },
-        { "label": "Nastavení zápasu", "command": "settings" },
-        { "label": "Zapnout trénink (admin)", "command": "prac" },
-        { "label": "Ukončit trénink (admin)", "command": "exitprac" }
+        {
+          "label": ".ct",
+          "command": "ct"
+        },
+        {
+          "label": ".t",
+          "command": "t"
+        },
+        {
+          "label": ".spec",
+          "command": "spec"
+        },
+        {
+          "label": ".fas",
+          "command": "fas"
+        },
+        {
+          "label": ".god",
+          "command": "god"
+        },
+        {
+          "label": ".dryrun",
+          "command": "dryrun"
+        },
+        {
+          "label": ".break",
+          "command": "break"
+        },
+        {
+          "label": ".exitprac",
+          "command": "exitprac"
+        }
       ]
     }
   ]
@@ -128,7 +238,7 @@ aside{position:sticky;top:24px}.scene{border-radius:14px;min-height:450px;backgr
 'use strict';
 const $=id=>document.getElementById(id);
 const colors={titleColor:'Nadpis',keyColor:'Čísla',textColor:'Text',footerColor:'Navigace'};
-const allowed=["boost", "bot", "clear", "crouchboost", "crouchbot", "ct", "exitprac", "god", "help", "hidespawns", "impacts", "last", "listnades", "loadpos", "nobots", "noflash", "prac", "ready", "rethrow", "savepos", "settings", "showspawns", "solid", "spec", "stay", "switch", "t", "tac", "tech", "timer", "traj", "unpause", "unready"];
+const allowed=["back", "bestspawn", "boost", "bot", "break", "clear", "crouchboost", "crouchbot", "ct", "ctspawn", "delay", "dryrun", "exitprac", "fas", "fastforward", "god", "help", "hidespawns", "impacts", "importnade", "last", "lastindex", "listnades", "loadnade", "loadpos", "nobots", "noflash", "prac", "ready", "rethrow", "savenade", "savepos", "settings", "showspawns", "solid", "spawn", "spec", "stay", "switch", "t", "tac", "tech", "throwindex", "timer", "traj", "tspawn", "unpause", "unready", "worstspawn"];
 let doc=JSON.parse($('defaults').textContent), group=-1, offset=0, keys={};
 const list=()=>group<0?doc.groups:doc.groups[group].items;
 const button=(txt,fn,tip=txt)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;b.title=tip;return b};
@@ -138,35 +248,59 @@ function valid(d){
  const exact=(o,names)=>o&&Object.keys(o).sort().join(',')===names.sort().join(',');
  return exact(d,Object.keys(JSON.parse($('defaults').textContent)))&&['title','back','next','close'].every(k=>label(d[k]))&&Number.isInteger(d.timeoutSeconds)&&d.timeoutSeconds>=5&&d.timeoutSeconds<=120&&Object.keys(colors).every(k=>/^#[a-fA-F0-9]{6}$/.test(d[k]))&&array(d.groups)&&d.groups.every(g=>exact(g,['label','items'])&&label(g.label)&&array(g.items)&&g.items.every(e=>exact(e,['label','command'])&&label(e.label)&&allowed.includes(e.command)));
 }
+let picker=null;
+function preview(cmd){
+ const spawn=['spawn','ctspawn','tspawn'].includes(cmd);
+ const side=cmd==='tspawn'?'T':'CT';
+ let args, title='.'+cmd;
+ if(spawn){
+  title+=' • '+side+' • číslo spawnu';
+  args=Array.from({length:side==='CT'?5:10},(_,i)=>({label:side+' spawn '+(i+1),value:i+1}));
+ } else if(cmd==='delay'||cmd==='throwindex'||cmd==='back'){
+  const delay=cmd==='delay';
+  title+=delay?' • sekundy':' • index';
+  const values=delay?[0,0.5,1,1.5,2,3,5]:Array.from({length:14},(_,i)=>i+1);
+  args=values.map(value=>({label:delay?value+' s':'Index '+value,value}));
+  args.push({label:'Vlastní hodnota'});
+ } else {
+  $('status').textContent=['loadnade','savenade','importnade'].includes(cmd)?'.'+cmd+' → /mzarg '+(cmd==='importnade'?'<kód>':'<název>'):'MatchZy → css_'+cmd;
+  return;
+ }
+ picker={title,cmd,args,previous:offset};offset=0;
+ $('status').textContent=spawn?'Ukázka · Mirage · '+side:'Vyber hodnotu';
+ render();
+}
 function render(){
- const view=$('view'),items=list();keys={};view.replaceChildren();
+ const view=$('view'),items=picker?picker.args:list();keys={};view.replaceChildren();
  const h=document.createElement('b');h.style.color=doc.titleColor;
- h.textContent=(group<0?doc.title:doc.groups[group].label)+(items.length>7?'  '+(offset/7+1)+'/'+Math.ceil(items.length/7):'');view.append(h);
+ h.textContent=(picker?picker.title:group<0?doc.title:doc.groups[group].label)+(items.length>7?'  '+(offset/7+1)+'/'+Math.ceil(items.length/7):'');view.append(h);
  function put(parent,n,text,fn){
   const b=button('',fn,text);b.style.color=parent===view?doc.textColor:doc.footerColor;
   const number=document.createElement('em');number.textContent=n;if(parent===view)number.style.color=doc.keyColor;b.append(number,document.createTextNode(text));parent.append(b);keys[n]=fn;
  }
  items.slice(offset,offset+7).forEach((item,i)=>put(view,i+1,item.label,()=>{
-  if(group<0)show(offset+i);else $('status').textContent='MatchZy → css_'+item.command;
+  if(picker) $('status').textContent=item.value===undefined?'.'+picker.cmd+' → /mzarg <hodnota>':'MatchZy → css_'+picker.cmd+' '+item.value;
+  else if(group<0)show(offset+i);
+  else preview(item.command);
  }));
  const foot=document.createElement('footer');view.append(foot);
  const hint=document.createElement('span');hint.textContent='Chat !1–!7';hint.style.color=doc.footerColor;foot.append(hint);
- if(group>=0||offset)put(foot,8,doc.back,()=>{if(offset){offset-=7;render()}else show(-1,Math.floor(group/7)*7)});
+ if(group>=0||offset)put(foot,8,doc.back,()=>{if(offset){offset-=7;render()}else if(picker){show(group,picker.previous)}else show(-1,Math.floor(group/7)*7)});
  if(items.length>offset+7)put(foot,9,doc.next,()=>{offset+=7;render()});
  put(foot,0,doc.close,()=>{keys={};view.replaceChildren(button('Otevřít menu',()=>show(-1)));$('status').textContent='Menu zavřeno.'});
 }
 function show(index,start=0){
- group=index;offset=start;
+ picker=null;group=index;offset=start;
  $('status').textContent='Náhled  ·  '+(group<0?'Hlavní nabídka':doc.groups[group].label);
- $('group').replaceChildren(new Option('Hlavní nabídka','-1'),...doc.groups.map((g,i)=>new Option(g.label,i)));
+ $('group').replaceChildren(new Option('Hlavní nabídka','-1'),...doc.groups.map((g,i)=>new Option((i+1)+' · '+g.label,i)));
  $('group').value=group;
  const items=list();$('rows').replaceChildren();
  items.forEach((item,i)=>{
   const row=document.createElement('div');row.className='edit';
   const label=document.createElement('input');label.type='text';label.value=item.label;label.maxLength=42;label.setAttribute('aria-label','Název '+(i+1));
-  label.oninput=()=>{item.label=label.value;if(group<0)$('group').options[i+1].text=label.value;offset=Math.floor(i/7)*7;render()};
+  label.oninput=()=>{picker=null;item.label=label.value;if(group<0)$('group').options[i+1].text=(i+1)+' · '+label.value;offset=Math.floor(i/7)*7;render()};
   row.append(label);
-  if(group>=0){const s=document.createElement('select');s.setAttribute('aria-label','Příkaz '+(i+1));allowed.forEach(key=>s.add(new Option(key,key)));s.value=item.command;s.onchange=()=>item.command=s.value;row.append(s)}
+  if(group>=0){const s=document.createElement('select');s.setAttribute('aria-label','Příkaz '+(i+1));allowed.forEach(key=>s.add(new Option(key,key)));s.value=item.command;s.onchange=()=>{item.command=s.value;picker=null;offset=Math.floor(i/7)*7;render()};row.append(s)}
   for(const [text,step] of [['↑',-1],['↓',1]]){
    const b=button(text,()=>{const j=i+step;[items[i],items[j]]=[items[j],items[i]];show(group,Math.floor(j/7)*7)},step<0?'Nahoru':'Dolů');
    b.disabled=!items[i+step];row.append(b);

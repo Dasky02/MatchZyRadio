@@ -8,3 +8,6 @@ dotnet run --project checks/Checks.csproj -c Release --no-restore
 dst=artifacts/addons/counterstrikesharp/plugins/MatchZyRadio
 mkdir -p "$dst"
 cp src/bin/Release/net8.0/{MatchZyRadio.dll,MatchZyRadio.deps.json,menu.json} "$dst/"
+if [[ ${1:-} == --package ]]; then
+    python3 package.py
+fi

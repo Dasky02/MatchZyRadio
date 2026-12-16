@@ -6,7 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="../client/*.cfg" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="../src/Radio.cs" Link="Radio.cs" />
+    <Compile Include="../src/Safety.cs" Link="Safety.cs" />
     <None Include="../src/menu.json" Link="menu.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

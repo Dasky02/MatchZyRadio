@@ -2,6 +2,7 @@
   <PropertyGroup>
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <TargetFramework>net8.0</TargetFramework>
+    <Version>0.1.2</Version>
     <LangVersion>12</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

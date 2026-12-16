@@ -10,68 +10,178 @@
   "close": "Zavřít",
   "groups": [
     {
-      "label": "Granáty a hody",
+      "label": "Spawns",
       "items": [
-        { "label": "Náhled hodu", "command": "traj" },
-        { "label": "Zopakovat poslední hod", "command": "rethrow" },
-        { "label": "Zpět na místo hodu", "command": "last" },
-        { "label": "Seznam uložených hodů", "command": "listnades" },
-        { "label": "Vyčistit mapu od granátů", "command": "clear" }
+        {
+          "label": ".spawn",
+          "command": "spawn"
+        },
+        {
+          "label": ".ctspawn",
+          "command": "ctspawn"
+        },
+        {
+          "label": ".tspawn",
+          "command": "tspawn"
+        },
+        {
+          "label": ".bestspawn",
+          "command": "bestspawn"
+        },
+        {
+          "label": ".worstspawn",
+          "command": "worstspawn"
+        }
       ]
     },
     {
-      "label": "Tréninkoví boti",
+      "label": "Bots",
       "items": [
-        { "label": "Přidat bota", "command": "bot" },
-        { "label": "Přidat bota v podřepu", "command": "crouchbot" },
-        { "label": "Odebrat boty", "command": "nobots" }
+        {
+          "label": ".bot",
+          "command": "bot"
+        },
+        {
+          "label": ".nobots",
+          "command": "nobots"
+        },
+        {
+          "label": ".crouchbot",
+          "command": "crouchbot"
+        },
+        {
+          "label": ".boost",
+          "command": "boost"
+        },
+        {
+          "label": ".crouchboost",
+          "command": "crouchboost"
+        }
       ]
     },
     {
-      "label": "Boosty a podřep",
+      "label": "Nades",
       "items": [
-        { "label": "Boost ve stoje", "command": "boost" },
-        { "label": "Boost v podřepu", "command": "crouchboost" }
+        {
+          "label": ".loadnade",
+          "command": "loadnade"
+        },
+        {
+          "label": ".savenade",
+          "command": "savenade"
+        },
+        {
+          "label": ".importnade",
+          "command": "importnade"
+        },
+        {
+          "label": ".listnades",
+          "command": "listnades"
+        }
       ]
     },
     {
-      "label": "Pohyb a ochrana",
+      "label": "Nade Throw",
       "items": [
-        { "label": "Nesmrtelnost", "command": "god" },
-        { "label": "Bez oslepení", "command": "noflash" },
-        { "label": "Kolize spoluhráčů", "command": "solid" },
-        { "label": "Zobrazit spawny", "command": "showspawns" },
-        { "label": "Skrýt spawny", "command": "hidespawns" }
+        {
+          "label": ".rethrow",
+          "command": "rethrow"
+        },
+        {
+          "label": ".throwindex <index>",
+          "command": "throwindex"
+        },
+        {
+          "label": ".lastindex",
+          "command": "lastindex"
+        },
+        {
+          "label": ".delay <number>",
+          "command": "delay"
+        }
       ]
     },
     {
-      "label": "Pozice a stopky",
+      "label": "Utility & Toggles",
       "items": [
-        { "label": "Uložit polohu", "command": "savepos" },
-        { "label": "Načíst polohu", "command": "loadpos" },
-        { "label": "Návrat na místo hodu", "command": "last" },
-        { "label": "Spustit / zastavit stopky", "command": "timer" }
+        {
+          "label": ".clear",
+          "command": "clear"
+        },
+        {
+          "label": ".fastforward",
+          "command": "fastforward"
+        },
+        {
+          "label": ".last",
+          "command": "last"
+        },
+        {
+          "label": ".back",
+          "command": "back"
+        },
+        {
+          "label": ".solid",
+          "command": "solid"
+        },
+        {
+          "label": ".impacts",
+          "command": "impacts"
+        },
+        {
+          "label": ".traj",
+          "command": "traj"
+        }
       ]
     },
     {
-      "label": "Zápas",
+      "label": "Utility & Toggles",
       "items": [
-        { "label": "Jsem připraven", "command": "ready" },
-        { "label": "Zrušit připravenost", "command": "unready" },
-        { "label": "Taktická pauza", "command": "tac" },
-        { "label": "Technická pauza", "command": "tech" },
-        { "label": "Pokračovat", "command": "unpause" },
-        { "label": "Ponechat strany", "command": "stay" },
-        { "label": "Vyměnit strany", "command": "switch" }
+        {
+          "label": ".savepos",
+          "command": "savepos"
+        },
+        {
+          "label": ".loadpos",
+          "command": "loadpos"
+        }
       ]
     },
     {
-      "label": "Režim a nápověda",
+      "label": "Sides & Others",
       "items": [
-        { "label": "Nápověda MatchZy", "command": "help" },
-        { "label": "Nastavení zápasu", "command": "settings" },
-        { "label": "Zapnout trénink (admin)", "command": "prac" },
-        { "label": "Ukončit trénink (admin)", "command": "exitprac" }
+        {
+          "label": ".ct",
+          "command": "ct"
+        },
+        {
+          "label": ".t",
+          "command": "t"
+        },
+        {
+          "label": ".spec",
+          "command": "spec"
+        },
+        {
+          "label": ".fas",
+          "command": "fas"
+        },
+        {
+          "label": ".god",
+          "command": "god"
+        },
+        {
+          "label": ".dryrun",
+          "command": "dryrun"
+        },
+        {
+          "label": ".break",
+          "command": "break"
+        },
+        {
+          "label": ".exitprac",
+          "command": "exitprac"
+        }
       ]
     }
   ]
