@@ -23,7 +23,19 @@ Pokud už máš na serveru CounterStrikeSharp a MatchZy, nemusíš nic kompilova
 
 Pro chat hráči nic nestahují. Bez nastavení použij `!mzmenu` a potom `!1` až `!9` nebo `!0` v chatu.
 
-Přes `!mzhud` otevřeš menu uprostřed obrazovky. Pokud chceš volit čísly bez přepínání slotů, ulož si nejdřív původní nastavení přes `key_listboundkeys`. Po zadání `!mzbinds` zkopíruj do konzole hry celý řádek začínající `alias +mzr_hold`. Drž **F6** po celou dobu výběru. Po puštění se obnoví výchozí sloty. Pro trvalé nastavení a obnovu původních bindů viz [návod](INSTALACE.md#3-ovládání).
+Přes `!mzhud` otevřeš menu uprostřed obrazovky. Pro volbu klávesami si nejdřív ulož původní nastavení příkazem `key_listboundkeys`. Obě varianty přepíšou F6 a horní řadu čísel i na jiných serverech.
+
+### F6 bez držení
+
+1. Stáhni [ZIP pro přepínání F6](dist/MatchZyRadio-0.1.2-toggle.zip?raw=true) a rozbal soubory na svém PC do `game/csgo/cfg/`.
+2. V konzoli CS2 spusť `exec mztoggle`. Pro trvalé nastavení v `autoexec.cfg` nahraď starý řádek `exec mzradio` nebo původní bind s `+mzr_hold` řádkem `exec mztoggle`.
+3. Stiskni a pusť **F6**, pak vybírej čísly. Druhé stisknutí **F6** nebo **0** ukončí režim menu a vrátí výchozí sloty.
+
+**Po výběru, vypršení času nebo odmítnutí menu stiskni F6 nebo 0 i tehdy, když nabídka už zmizela.** Lokální CFG nedostane zprávu o zavření ze serveru. Výchozí sloty můžeš obnovit také přes `exec mztoggle`. Restart serveru není potřeba.
+
+### Původní ovládání držením F6
+
+Příkaz `exec mzradio` a nápověda `!mzbinds` používají držení F6. Po puštění se obnoví výchozí sloty. Podrobnosti najdeš v [návodu](INSTALACE.md#3-ovládání).
 
 | Číslo | Skupina | Příkazy v pořadí |
 |---|---|---|
@@ -45,6 +57,6 @@ Na Linuxu x64 s CounterStrikeSharp 1.0.381 a MatchZy 0.9.3 prošlo pět startů 
 
 ## Pro vývojáře
 
-S .NET 8 SDK spusť v Bash `bash build.sh`. Skript sestaví DLL ze složky `src`, spustí kontroly v `checks` a připraví `artifacts/addons`. Pro aktualizaci distribuované složky `addons` a všech tří ZIPů v `dist` spusť `bash build.sh --package` s Pythonem 3. Seznam povolených příkazů upravuj v `src/Radio.cs` i v `editor.html`.
+S .NET 8 SDK spusť v Bash `bash build.sh`. Skript sestaví DLL ze složky `src`, spustí kontroly v `checks` a připraví `artifacts/addons`. Pro aktualizaci distribuované složky `addons` a všech čtyř ZIPů v `dist` spusť `bash build.sh --package` s Pythonem 3. Seznam povolených příkazů upravuj v `src/Radio.cs` i v `editor.html`.
 
 [Licence MIT](LICENSE) se vztahuje na tento doplněk. MatchZy, Metamod a CounterStrikeSharp se instalují zvlášť.

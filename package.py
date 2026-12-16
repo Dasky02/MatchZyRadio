@@ -42,3 +42,6 @@ manual_files = {manual / path.name: data for path, data in server.items()
                 if path.name != "INSTALACE.md"}
 manual_files[Path("RUCNI-START.md")] = (root / "RUCNI-START.md").read_bytes()
 package("manual", manual_files)
+
+package("toggle", {Path(name): (root / "client" / name).read_bytes()
+                   for name in ("mztoggle.cfg", "mzdefaults.cfg")})

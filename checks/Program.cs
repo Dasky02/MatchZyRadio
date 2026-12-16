@@ -135,6 +135,16 @@ for (int slot = 1; slot <= 10; slot++)
 }
 Check(!parts[1].Contains("slot"));
 Check(KeyHelp.Reset == KeyHelp.Defaults + "; bind F6 css_mzhud");
+// Unlike +mzr_hold, these bindings have no key-up command. Both exits
+// always restore the standard slots, even if the server already hid the HUD.
+var toggle = File.ReadLines(Path.Combine(AppContext.BaseDirectory, "mztoggle.cfg"))
+    .Where(line => !line.StartsWith("//") && !string.IsNullOrWhiteSpace(line)).ToArray();
+Check(toggle.Length == 4 && toggle.All(line => line.Length < 512));
+var menuBinds = string.Join("; ", Enumerable.Range(1, 9).Select(i => $"bind {i} css_{i}"));
+Check(toggle[0] == $"alias mzr_on \"{menuBinds}; bind 0 mzr_off; bind F6 mzr_off; css_mzhud\"");
+Check(toggle[1] == $"alias mzr_reset \"{KeyHelp.Defaults}; bind F6 mzr_on\"");
+Check(toggle[2] == "alias mzr_off \"mzr_reset; css_0\"");
+Check(toggle[3] == "mzr_reset");
 var chat = Menu();
 Check(chat.ChatLines().Count() == 6);
 Check(chat.ChatLines().ElementAt(1).Contains("!2  Bots"));
