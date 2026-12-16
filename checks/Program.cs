@@ -135,16 +135,32 @@ for (int slot = 1; slot <= 10; slot++)
 }
 Check(!parts[1].Contains("slot"));
 Check(KeyHelp.Reset == KeyHelp.Defaults + "; bind F6 css_mzhud");
-// Unlike +mzr_hold, these bindings have no key-up command. Both exits
-// always restore the standard slots, even if the server already hid the HUD.
-var toggle = File.ReadLines(Path.Combine(AppContext.BaseDirectory, "mztoggle.cfg"))
-    .Where(line => !line.StartsWith("//") && !string.IsNullOrWhiteSpace(line)).ToArray();
-Check(toggle.Length == 4 && toggle.All(line => line.Length < 512));
-var menuBinds = string.Join("; ", Enumerable.Range(1, 9).Select(i => $"bind {i} css_{i}"));
-Check(toggle[0] == $"alias mzr_on \"{menuBinds}; bind 0 mzr_off; bind F6 mzr_off; css_mzhud\"");
-Check(toggle[1] == $"alias mzr_reset \"{KeyHelp.Defaults}; bind F6 mzr_on\"");
-Check(toggle[2] == "alias mzr_off \"mzr_reset; css_0\"");
-Check(toggle[3] == "mzr_reset");
+var toggle = new Toggle();
+// F6, spawn, own team, spawn #1. The very next F6 must open the menu.
+Check(toggle.Run(config, "111"));
+Check(toggle.Run(config, "0"));
+Check(toggle.Run(config, "111", 2));
+Check(toggle.Run(config, "F", 2));
+for (int i = 0; i < config.Groups.Length; ++i)
+{
+    var items = config.Groups[i].Items;
+    for (int j = 0; j < items.Length; ++j)
+    {
+        var path = (i + 1).ToString() + new string('9', j / 7) + (j % 7 + 1);
+        var countOptions = items[j].Command switch
+        {
+            "spawn" or "ctspawn" => 5, "tspawn" => 64, "delay" => 8,
+            "throwindex" or "back" => 15, _ => 0
+        };
+        if (countOptions == 0) Check(toggle.Run(config, path));
+        for (int k = 0; k < countOptions; ++k)
+            Check(toggle.Run(config, path + new string('9', k / 7) + (k % 7 + 1)));
+    }
+}
+foreach (var path in new[] { "124", "1391", "13981", "1398814", "1285", "1821", "429984", "42998883",
+    "449883", "54998883", "7987", "791", "16723", "2671", "0", "F", "12F", "1390", "5499F", "790" })
+    Check(toggle.Run(config, path));
+Check(toggle.Run(config, "11" + new string('9', 9) + new string('8', 10) + "4", 2));
 var chat = Menu();
 Check(chat.ChatLines().Count() == 6);
 Check(chat.ChatLines().ElementAt(1).Contains("!2  Bots"));

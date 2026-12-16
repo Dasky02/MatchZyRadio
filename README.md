@@ -2,7 +2,7 @@
 
 Číslované rádio pro trénink v MatchZy. Otevři `!mzhud` pro nabídku na obrazovce nebo `!mzmenu` pro nabídku v chatu. Po `.match` nebo `.exitprac` se rádio zavře a zůstane vypnuté až do nového tréninku. Oprávnění příkazů řídí MatchZy.
 
-**[Stáhnout ZIP 0.1.2 pro server](dist/MatchZyRadio-0.1.2-server.zip?raw=true)** · **[Bindy pro hráče](dist/MatchZyRadio-0.1.2-binds.zip?raw=true)** · **[Instalace krok za krokem](INSTALACE.md)**
+**[Stáhnout ZIP 0.1.2 pro server](dist/MatchZyRadio-0.1.2-server.zip?raw=true)** · **[F6 bez držení](dist/MatchZyRadio-0.1.2-toggle.zip?raw=true)** · **[F6 s držením](dist/MatchZyRadio-0.1.2-binds.zip?raw=true)** · **[Instalace krok za krokem](INSTALACE.md)**
 
 **Pokud server po restartu nenaběhl**, ponech rádio mimo automatické načítání. Pro test na kopii serveru použij [ZIP pro ruční start](dist/MatchZyRadio-0.1.2-manual.zip?raw=true) a [návod k ručnímu načtení](RUCNI-START.md). Tento balíček se používá samostatně. Nekombinuj ho s běžnou instalací.
 
@@ -29,9 +29,11 @@ Přes `!mzhud` otevřeš menu uprostřed obrazovky. Pro volbu klávesami si nejd
 
 1. Stáhni [ZIP pro přepínání F6](dist/MatchZyRadio-0.1.2-toggle.zip?raw=true) a rozbal soubory na svém PC do `game/csgo/cfg/`.
 2. V konzoli CS2 spusť `exec mztoggle`. Pro trvalé nastavení v `autoexec.cfg` nahraď starý řádek `exec mzradio` nebo původní bind s `+mzr_hold` řádkem `exec mztoggle`.
-3. Stiskni a pusť **F6**, pak vybírej čísly. Druhé stisknutí **F6** nebo **0** ukončí režim menu a vrátí výchozí sloty.
+3. Stiskni a pusť **F6**, pak vybírej čísly. Třeba **F6 → 1 → 1 → 1** vybere první spawn tvého týmu. Po posledním čísle se automaticky obnoví běžné sloty 1–0 a další **F6** rovnou otevře nové menu. Kdykoliv můžeš výběr zrušit pomocí **0** nebo **F6**.
 
-**Po výběru, vypršení času nebo odmítnutí menu stiskni F6 nebo 0 i tehdy, když nabídka už zmizela.** Lokální CFG nedostane zprávu o zavření ze serveru. Výchozí sloty můžeš obnovit také přes `exec mztoggle`. Restart serveru není potřeba.
+Pokud už máš starší CFG, přepiš `mztoggle.cfg` novým souborem a spusť znovu `exec mztoggle`. Restart serveru není potřeba. Mimo menu má příkaz `bind 1` vrátit `slot1` a `bind F6` má vrátit `mzr_on`.
+
+**Kdy použít 0 ručně** — CFG sleduje volby klávesami podle výchozího menu 0.1.2. Když nabídka vyprší, server ji odmítne nebo ji dokončíš přes chat, klient o tom nedostane zprávu. V takovém případě vrať sloty pomocí **0** nebo `exec mztoggle`. U spawnů vybírej pouze zobrazená čísla a stránky. Pro vlastní rozložení příkazů zvol variantu s držením F6.
 
 ### Původní ovládání držením F6
 
