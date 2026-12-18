@@ -4,7 +4,11 @@ umask 077
 base=$(cd "$(dirname "$0")" && pwd)
 css="${1:?Zadej cestu game/csgo}/addons/counterstrikesharp"
 [[ -s "$css/plugins/MatchZy/MatchZy.dll" ]] || { echo "Chybí MatchZy"; exit 1; }
-grep -Eq '"FollowCS2ServerGuidelines"[[:space:]]*:[[:space:]]*true' "$css/configs/core.json" || { echo "Ověř FollowCS2ServerGuidelines true"; exit 1; }
+[[ -s "$css/configs/core.json" ]] || { echo "Chybí core.json"; exit 1; }
+if ! grep -Eq '"FollowCS2ServerGuidelines"[[:space:]]*:[[:space:]]*false' "$css/configs/core.json"; then
+  echo "Pozor, při aktivních pravidlech CSS se skiny neaplikují. core.json zůstane beze změny." >&2
+fi
+echo "Aktivní kosmetické moduly. Přidělování nevlastněných předmětů může vést k zablokování GSLT." >&2
 for f in plugins/AstraSkins configs/plugins/AstraSkins gamedata/astra_skins.json; do
   [[ ! -e "$css/$f" && ! -L "$css/$f" ]] || { echo "Existuje $f. Instalace zastavena."; exit 1; }
 done

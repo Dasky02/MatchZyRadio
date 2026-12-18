@@ -14,37 +14,37 @@
     "CloseOnRoundStart": false
   },
   "Customization": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": "",
     "MaxNameTagLength": 20,
     "BlockedNameTagWords": []
   },
   "Weapons": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "Knives": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "Gloves": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "Agents": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "MusicKits": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "Stickers": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "Keychains": {
-    "Enabled": false,
+    "Enabled": true,
     "Permission": ""
   },
   "Commands": {
