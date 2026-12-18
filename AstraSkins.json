@@ -1,0 +1,126 @@
+{
+  "ConfigVersion": 1,
+  "DatabaseMode": "sqlite",
+  "Sqlite": {
+    "Path": "data/astra_skins.sqlite"
+  },
+  "Menu": {
+    "ItemsPerPage": 5,
+    "TimeoutSeconds": 25,
+    "CooldownMilliseconds": 180,
+    "SelectionCooldownMilliseconds": 900,
+    "AllowWhileDead": true,
+    "BackKey": "Both",
+    "CloseOnRoundStart": false
+  },
+  "Customization": {
+    "Enabled": false,
+    "Permission": "",
+    "MaxNameTagLength": 20,
+    "BlockedNameTagWords": []
+  },
+  "Weapons": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "Knives": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "Gloves": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "Agents": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "MusicKits": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "Stickers": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "Keychains": {
+    "Enabled": false,
+    "Permission": ""
+  },
+  "Commands": {
+    "Menu": [
+      "css_ws",
+      "css_skins"
+    ],
+    "Knife": [
+      "css_wsknife"
+    ],
+    "Gloves": [
+      "css_gloves"
+    ],
+    "Agents": [
+      "css_agents"
+    ],
+    "Stickers": [
+      "css_stickers"
+    ],
+    "Charms": [
+      "css_charms",
+      "css_keychains",
+      "css_keychain"
+    ],
+    "Refresh": [
+      "css_wsrefresh"
+    ],
+    "Reset": [
+      "css_wsreset"
+    ],
+    "Random": [
+      "css_randomskins"
+    ],
+    "Seed": [
+      "css_seed"
+    ],
+    "Wear": [
+      "css_wear"
+    ],
+    "NameTag": [
+      "css_nametag"
+    ],
+    "StatTrak": [
+      "css_stattrak"
+    ],
+    "Reload": [
+      "css_wsreload"
+    ],
+    "Debug": [
+      "css_wsdebug"
+    ],
+    "ResetPlayer": [
+      "css_wsresetplayer"
+    ]
+  },
+  "ApplyPlayerCosmeticsOnBotTakeover": false,
+  "EnableStatTrakByDefault": false,
+  "EnableMusicKitMvpCounter": false,
+  "RandomSkins": {
+    "TopTierOnly": false,
+    "SkipNames": []
+  },
+  "Definitions": {
+    "Weapons": "data/weapons.json",
+    "Knives": "data/knives.json",
+    "Gloves": "data/gloves.json",
+    "Agents": "data/agents.json",
+    "MusicKits": "data/music_kits.json",
+    "Stickers": "data/stickers.json",
+    "Keychains": "data/keychains.json",
+    "Categories": "data/categories.json"
+  },
+  "EnableAdminReloadCommand": true,
+  "AdminReloadPermission": "@css/config",
+  "EnableAdminDebugCommand": true,
+  "AdminDebugPermission": "@css/config",
+  "EnableAdminResetCommand": true,
+  "AdminResetPermission": "@css/config"
+}
